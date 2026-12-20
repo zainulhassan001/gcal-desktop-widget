@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;" />
+  <title>Google Calendar &amp; Tasks Widget</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="widget-shell" id="widgetShell">
+    <!-- Decorative glass highlight -->
+    <div class="glass-specular" aria-hidden="true"></div>
+
+    <!-- Header (Draggable) -->
+    <header class="widget-header">
+      <div class="header-left">
+        <div class="live-date-row">
+          <span class="live-date" id="liveDate">Sun, Dec 20</span>
+          <span class="live-dot">·</span>
+          <span class="live-time" id="liveTime">6:22 PM</span>
+        </div>
+        <div class="status-row">
+          <span class="status-badge" id="statusBadge">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Not connected</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggleBtn" title="Search events & tasks" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="syncBtn" title="Sync now" aria-label="Sync now">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+            <path d="M16 16h5v5" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="pinBtn" title="Desktop-Pinned (click for Always on Top)" aria-label="Toggle always on top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 17v5" />
+            <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />
+          </svg>
+        </button>
+        <button class="icon-btn accent-hover" id="addBtn" title="Quick add task or event" aria-label="Quick add">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14" />
+            <path d="M5 12h14" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="compactBtn" title="Toggle compact shade mode" aria-label="Toggle compact mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="compactIcon">
+            <path d="m18 15-6-6-6 6" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="hideBtn" title="Hide to system tray" aria-label="Hide to tray">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M5 12h14" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Compact Shade Bar -->
+    <div class="compact-bar hidden" id="compactBar"></div>
+
+    <!-- In-widget notification / error banner -->
+    <div class="banner hidden" id="banner">
+      <div class="banner-body">
+        <div class="banner-text" id="bannerText"></div>
+        <div class="banner-actions hidden" id="bannerActions"></div>
+      </div>
+      <button class="banner-close" id="bannerClose" aria-label="Dismiss">&times;</button>
+    </div>
+
+    <!-- Setup / Onboarding View -->
+    <main class="view hidden" id="setupView">
+      <div class="setup-hero">
+        <div class="setup-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="3" />
+            <path d="M16 2v4M8 2v4M3 10h18" />
+            <path d="m9 16 2 2 4-4" />
+          </svg>
+        </div>
+        <h1>Connect Google Calendar &amp; Tasks</h1>
+        <p>Two-way sync and native Windows reminders right on your desktop.</p>
+        <div class="setup-hero-btns">
+          <button class="btn btn-primary" id="openWizardBtn">Set Up Google Sync</button>
+          <button class="btn btn-ghost" id="tryDemoBtn">Try Demo Mode First</button>
+        </div>
+      </div>
+
+      <section class="wizard hidden" id="wizardPanel">
+        <div class="wizard-header">
+          <span>4-Step Google Cloud Setup (Free)</span>
+          <button class="text-link" id="backFromWizardBtn">Back</button>
+        </div>
+
+        <ol class="wizard-steps">
+          <li>
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="step-title">Create a Google Cloud project</div>
+              <div class="step-desc">Give it any name (e.g., <em>Desktop Widget</em>).</div>
+              <button class="btn btn-chip" data-open-url="https://console.cloud.google.com/projectcreate">Open New Project ↗</button>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="step-title">Enable Calendar &amp; Tasks APIs</div>
+              <div class="step-desc">Click Enable on both API pages below.</div>
+              <div class="chip-row">
+                <button class="btn btn-chip" data-open-url="https://console.cloud.google.com/apis/library/calendar-json.googleapis.com">Calendar API ↗</button>
+                <button class="btn btn-chip" data-open-url="https://console.cloud.google.com/apis/library/tasks.googleapis.com">Tasks API ↗</button>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <div class="step-title">Configure OAuth Consent Screen</div>
+              <div class="step-desc">Choose <strong>External</strong> and add your Gmail under <strong>Test users</strong>.</div>
+              <button class="btn btn-chip" data-open-url="https://console.cloud.google.com/auth/overview">Auth Overview ↗</button>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <div class="step-title">Create Desktop OAuth Client ID</div>
+              <div class="step-desc">Select <strong>Desktop app</strong>, then download <code>credentials.json</code> and drop it below.</div>
+              <button class="btn btn-chip" data-open-url="https://console.cloud.google.com/auth/clients">Create Client ID ↗</button>
+
+              <div class="dropzone" id="dropzone">
+                <input type="file" id="credsFileInput" accept=".json,application/json" hidden />
+                <div class="dropzone-icon">⤓</div>
+                <div class="dropzone-title" id="dropzoneTitle">Drop <code>credentials.json</code> here</div>
+                <div class="dropzone-sub" id="dropzoneSub">or click to browse</div>
+              </div>
+
+              <button class="text-link small-link" id="toggleManualCredsBtn">Paste Client ID &amp; Secret manually</button>
+              <div class="manual-creds hidden" id="manualCredsBox">
+                <input type="text" class="input" id="manualClientId" placeholder="Client ID (*.apps.googleusercontent.com)" />
+                <input type="password" class="input" id="manualClientSecret" placeholder="Client Secret (optional for PKCE)" />
+                <button class="btn btn-secondary btn-sm" id="saveManualCredsBtn">Save Credentials</button>
+              </div>
+
+              <div class="creds-saved hidden" id="credsSavedBanner">
+                <span class="check-pill">✓</span>
+                <span id="credsSavedText">Credentials saved</span>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <div class="wizard-footer">
+          <button class="btn btn-primary btn-block" id="googleSignInBtn" disabled>Sign in with Google</button>
+          <button class="btn btn-ghost btn-block hidden" id="cancelSignInBtn">Cancel Sign-in</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Main Connected / Demo View -->
+    <main class="view hidden" id="mainView">
+      <!-- Tabs -->
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="all" role="tab" aria-selected="true">All</button>
+        <button class="tab" data-tab="calendar" role="tab" aria-selected="false">Calendar</button>
+        <button class="tab" data-tab="tasks" role="tab" aria-selected="false">Tasks</button>
+      </nav>
+
+      <!-- Live Search Bar -->
+      <div class="search-bar hidden" id="searchBar">
+        <input type="text" class="input search-input" id="searchInput" placeholder="Search events &amp; tasks…" />
+        <button type="button" class="search-clear" id="searchClearBtn" aria-label="Clear search">&times;</button>
+      </div>
+
+      <!-- Demo Mode hint bar -->
+      <div class="demo-bar hidden" id="demoBar">
+        <span>Previewing sample data in <strong>Demo Mode</strong></span>
+        <button class="text-link" id="demoConnectBtn">Connect Google</button>
+      </div>
+
+      <!-- Session expired notice -->
+      <div class="expired-bar hidden" id="expiredBar">
+        <span>Google session expired.</span>
+        <button class="text-link" id="reauthBtn">Sign in again</button>
+      </div>
+
+      <!-- Scrollable Tab Content -->
+      <div class="scroll-area" id="scrollArea">
+        <!-- ALL VIEW -->
+        <section class="tab-panel" id="panelAll">
+          <div id="upNextContainer"></div>
+
+          <div class="section">
+            <div class="section-header">
+              <span>Active Tasks</span>
+              <span class="section-count" id="allTasksCount">0</span>
+            </div>
+            <div id="allTasksList" class="item-list"></div>
+          </div>
+
+          <div class="section">
+            <div class="section-header">
+              <span>Schedule</span>
+              <span class="section-count" id="allEventsCount">0</span>
+            </div>
+            <div id="allEventsList" class="item-list"></div>
+          </div>
+        </section>
+
+        <!-- CALENDAR VIEW -->
+        <section class="tab-panel hidden" id="panelCalendar">
+          <div class="mini-cal-card" id="miniCalCard"></div>
+          <div id="calendarFilterBar" class="cal-filter-bar hidden"></div>
+          <div id="calendarGroupedList"></div>
+        </section>
+
+        <!-- TASKS VIEW -->
+        <section class="tab-panel hidden" id="panelTasks">
+          <div class="tasks-toolbar">
+            <select class="select" id="taskListSelect" aria-label="Task list"></select>
+          </div>
+          <form class="inline-add" id="inlineTaskForm">
+            <input type="text" class="input" id="inlineTaskInput" placeholder="Add a quick task…" maxlength="200" />
+            <button type="submit" class="btn btn-primary btn-sm">Add</button>
+          </form>
+          <div id="tasksActiveList" class="item-list"></div>
+          <div class="completed-section hidden" id="completedSection">
+            <button class="completed-toggle" id="completedToggle" type="button">
+              <span class="chevron" id="completedChevron">▸</span>
+              <span>Completed (<span id="completedCount">0</span>)</span>
+            </button>
+            <div id="tasksCompletedList" class="item-list hidden"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Footer -->
+      <footer class="widget-footer">
+        <span id="lastSyncedLabel">Never synced</span>
+        <span class="footer-sep">·</span>
+        <span id="footerHint">Desktop-Pinned</span>
+      </footer>
+    </main>
+
+    <!-- Quick-Add / Edit Drawer -->
+    <div class="drawer-backdrop hidden" id="addDrawer">
+      <div class="drawer">
+        <div class="drawer-header">
+          <h2 id="addDrawerTitle">Quick Add</h2>
+          <button class="icon-btn" id="closeAddDrawer" aria-label="Close">&times;</button>
+        </div>
+
+        <div class="segmented" id="addSegmented">
+          <button class="seg-btn active" data-add-type="task" type="button">Task / Reminder</button>
+          <button class="seg-btn" data-add-type="event" type="button">Calendar Event</button>
+        </div>
+
+        <form id="addTaskForm" class="drawer-form">
+          <label class="field">
+            <span>Title</span>
+            <input type="text" class="input" id="taskTitle" placeholder="What do you need to do?" required maxlength="200" />
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>Due date</span>
+              <input type="date" class="input" id="taskDueDate" />
+            </label>
+            <label class="field">
+              <span>PC alert time</span>
+              <input type="time" class="input" id="taskReminderTime" />
+            </label>
+          </div>
+          <label class="field">
+            <span>Task list</span>
+            <select class="select" id="taskFormListSelect"></select>
+          </label>
+          <label class="field">
+            <span>Notes (optional)</span>
+            <textarea class="input textarea" id="taskNotes" rows="2" placeholder="Extra context…"></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block" id="submitTaskBtn">Add Task</button>
+        </form>
+
+        <form id="addEventForm" class="drawer-form hidden">
+          <label class="field">
+            <span>Event title</span>
+            <input type="text" class="input" id="eventTitle" placeholder="Meeting, study session, appointment…" required maxlength="200" />
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>Date</span>
+              <input type="date" class="input" id="eventDate" required />
+            </label>
+            <label class="field checkbox-inline-field">
+              <input type="checkbox" id="eventAllDay" />
+              <span>All day</span>
+            </label>
+          </div>
+          <div class="field-row" id="eventTimeRow">
+            <label class="field">
+              <span>Start</span>
+              <input type="time" class="input" id="eventStartTime" value="10:00" />
+            </label>
+            <label class="field">
+              <span>End</span>
+              <input type="time" class="input" id="eventEndTime" value="11:00" />
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field">
+              <span>Calendar</span>
+              <select class="select" id="eventCalendarSelect"></select>
+            </label>
+            <label class="field">
+              <span>Reminder</span>
+              <select class="select" id="eventReminderSelect">
+                <option value="-1">Calendar default</option>
+                <option value="0">At event start</option>
+                <option value="5">5 min before</option>
+                <option value="10" selected>10 min before</option>
+                <option value="15">15 min before</option>
+                <option value="30">30 min before</option>
+                <option value="60">1 hour before</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span>Description (optional)</span>
+            <textarea class="input textarea" id="eventDescription" rows="2" placeholder="Link or notes…"></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block" id="submitEventBtn">Create Event</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Settings Drawer -->
+    <div class="drawer-backdrop hidden" id="settingsDrawer">
+      <div class="drawer">
+        <div class="drawer-header">
+          <h2>Settings</h2>
+          <button class="icon-btn" id="closeSettingsDrawer" aria-label="Close">&times;</button>
+        </div>
+
+        <div class="settings-scroll">
+          <div class="settings-group">
+            <h3>Account</h3>
+            <div id="settingsAccountBody"></div>
+          </div>
+
+          <div class="settings-group">
+            <h3>Appearance</h3>
+            <label class="field">
+              <span>Glass theme</span>
+              <select class="select" id="settingTheme">
+                <option value="midnight">Midnight Indigo</option>
+                <option value="obsidian">Obsidian Slate</option>
+                <option value="frost">Frost Light</option>
+              </select>
+            </label>
+            <label class="field">
+              <div class="range-label">
+                <span>Glass opacity</span>
+                <span id="opacityValueLabel">84%</span>
+              </div>
+              <input type="range" id="opacityRange" min="35" max="98" step="1" value="84" />
+            </label>
+            <label class="switch-row">
+              <span>Always on top</span>
+              <input type="checkbox" id="settingAlwaysOnTop" />
+            </label>
+            <label class="switch-row">
+              <span>Lock desktop position</span>
+              <input type="checkbox" id="settingLockPosition" />
+            </label>
+          </div>
+
+          <div class="settings-group">
+            <h3>Sync &amp; Calendars</h3>
+            <label class="field">
+              <span>Background sync interval</span>
+              <select class="select" id="settingSyncInterval">
+                <option value="1">Every 1 minute</option>
+                <option value="2">Every 2 minutes</option>
+                <option value="5">Every 5 minutes</option>
+                <option value="10">Every 10 minutes</option>
+                <option value="30">Every 30 minutes</option>
+              </select>
+            </label>
+            <div class="calendar-checks" id="calendarChecks"></div>
+          </div>
+
+          <div class="settings-group">
+            <h3>PC Notifications</h3>
+            <label class="switch-row">
+              <span>Enable Windows alerts</span>
+              <input type="checkbox" id="settingNotifications" />
+            </label>
+            <label class="switch-row">
+              <span>Also alert at event start time</span>
+              <input type="checkbox" id="settingNotifyAtStart" />
+            </label>
+            <label class="field">
+              <span>Default task reminder time</span>
+              <input type="time" class="input" id="settingDefaultTaskTime" />
+            </label>
+            <button type="button" class="btn btn-secondary btn-block" id="testNotificationBtn">Send Test Notification</button>
+          </div>
+
+          <div class="settings-group">
+            <h3>System</h3>
+            <label class="switch-row">
+              <span>Launch on Windows startup</span>
+              <input type="checkbox" id="settingLaunchStartup" />
+            </label>
+            <button type="button" class="btn btn-secondary btn-block" id="createShortcutBtn">Create Desktop Shortcut</button>
+            <button type="button" class="btn btn-danger btn-block" id="quitWidgetBtn">Quit Widget</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

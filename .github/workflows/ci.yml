@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate icons
+        run: node scripts/generate-icon.js
+
+      - name: Syntax check JavaScript files
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Path src, scripts -Filter "*.js" -Recurse
+          foreach ($f in $files) {
+            node --check $f.FullName
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
+
+      - name: Run unit tests and security audit
+        run: npm test

@@ -1,0 +1,22 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+release/
+out/
+
+# OAuth credentials & secrets (NEVER commit)
+credentials.json
+credentials.*.json
+client_secret*.json
+*secret*.json
+auth.json
+settings.json
+cache.json
+.env
+.env.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

@@ -1,0 +1,42 @@
+{
+  "name": "gcal-desktop-widget",
+  "version": "1.0.0",
+  "description": "Desktop-pinned glassmorphic Google Calendar & Tasks widget for Windows with two-way sync and native toast notifications.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "generate-icon": "node scripts/generate-icon.js",
+    "audit:security": "node scripts/security-audit.js",
+    "test": "node scripts/self-test.js && node scripts/security-audit.js",
+    "pack:win": "electron-builder --win portable",
+    "dist:win": "electron-builder --win"
+  },
+  "keywords": [
+    "google-calendar",
+    "google-tasks",
+    "desktop-widget",
+    "electron",
+    "windows"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.8.2"
+  },
+  "build": {
+    "appId": "com.antigravity.gcal-desktop-widget",
+    "productName": "Google Calendar Widget",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "LICENSE"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.ico"
+    }
+  }
+}
